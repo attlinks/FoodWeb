@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GourmetGuide | Premium Food, Health & News</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in { animation: fadeIn 0.5s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col selection:bg-orange-500 selection:text-white">
+
+    <nav class="bg-white/90 backdrop-blur-lg sticky top-0 z-50 border-b border-slate-100 shadow-xs">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" onclick="showPage('home')" class="text-2xl font-black tracking-tight bg-linear-to-r from-orange-600 to-amber-500 bg-clip-text text-transparent transition-transform hover:scale-105">
+                Gourmet<span class="text-slate-900">Guide</span>
+            </a>
+            
+            <div class="hidden md:flex gap-8 font-semibold text-slate-600">
+                <button onclick="showPage('home')" class="hover:text-orange-600 cursor-pointer transition-colors">Home</button>
+                <button onclick="showPage('services')" class="hover:text-orange-600 cursor-pointer transition-colors">Services & Order</button>
+                <button onclick="showPage('news')" class="hover:text-orange-600 cursor-pointer transition-colors">Food News</button>
+                <button onclick="showPage('contact-about')" class="hover:text-orange-600 cursor-pointer transition-colors">Contact & About</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-12">
+
+        <section id="homePage" class="page-view space-y-16 animate-fade-in">
+            <div class="grid md:grid-cols-2 gap-12 items-center py-6">
+                <div class="space-y-6">
+                    <span class="bg-gradient-to-r from-orange-500 to-amber-500 text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-widest shadow-md shadow-orange-500/20">Your Wellness Companion</span>
+                    <h1 class="text-5xl md:text-7xl font-black tracking-tight text-slate-900 leading-none">
+                        Eat Smart. <br><span class="bg-linear-to-r from-orange-600 to-yellow-500 bg-clip-text text-transparent">Live Better.</span>
+                    </h1>
+                    <p class="text-slate-600 text-lg leading-relaxed">Explore verified resources covering culinary arts, strict food hygiene principles, dynamic weight management solutions, and personalized dietary paths.</p>
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <button onclick="showPage('services')" class="bg-linear-to-r from-orange-600 to-amber-500 hover:from-orange-500 hover:to-amber-400 text-white font-bold px-8 py-4 rounded-2xl transition-all shadow-xl shadow-orange-600/30 active:scale-95 cursor-pointer">Order Healthy Meals</button>
+                        <button onclick="showPage('news')" class="bg-white border-2 border-slate-200 hover:border-orange-500 hover:text-orange-600 text-slate-800 font-bold px-8 py-4 rounded-2xl transition-all active:scale-95 cursor-pointer">Read Latest News</button>
+                    </div>
+                </div>
+                <div class="relative group">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-orange-600 to-yellow-400 rounded-3xl blur-xl opacity-30 group-hover:opacity-40 transition duration-1000"></div>
+                    <div class="relative bg-slate-200 h-96 rounded-3xl overflow-hidden shadow-2xl transition-transform duration-500 group-hover:scale-[1.01]">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=800" alt="Healthy Food" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="servicesPage" class="page-view space-y-12 hidden animate-fade-in">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <h2 class="text-4xl md:text-5xl font-black text-slate-900 tracking-tight">Our Services & Meal Ordering</h2>
+                <p class="text-slate-600 text-lg">Get clean, calorie-controlled meals delivered straight to your door, prepared under strict hygiene standards.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 flex gap-4 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="text-3xl p-3 bg-orange-50 rounded-xl h-fit">📋</div>
+                    <div>
+                        <h3 class="font-bold text-xl text-slate-900 mb-1">Custom Nutritional Mapping</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Personalized programmatic nutrition maps curated specifically to target baseline bio-markers, sustainable weight drop targets, and allergies.</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 flex gap-4 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="text-3xl p-3 bg-amber-50 rounded-xl h-fit">🛡️</div>
+                    <div>
+                        <h3 class="font-bold text-xl text-slate-900 mb-1">Hygiene & Safety Auditing</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Comprehensive environmental testing evaluations designed to prepare culinary centers for rigorous modern health department regulatory checks.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-orange-500 to-amber-500 rounded-3xl p-8 text-white shadow-xl">
+                <h3 class="text-xl font-bold mb-4 flex items-center gap-2">💡 How to Place Your Order</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+                    <div class="bg-white/10 backdrop-blur-md p-5 rounded-2xl border border-white/10">
+                        <span class="font-black text-yellow-300 text-lg block mb-1">01</span>
+                        Choose your dietary or weight loss meal from the curated selection below.
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md p-5 rounded-2xl border border-white/10">
+                        <span class="font-black text-yellow-300 text-lg block mb-1">02</span>
+                        Click <strong>"Add to Order"</strong> to compile items inside your real-time summary dashboard.
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md p-5 rounded-2xl border border-white/10">
+                        <span class="font-black text-yellow-300 text-lg block mb-1">03</span>
+                        Press <strong>"Proceed to Checkout"</strong> to lock in your distribution logistics and delivery.
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8 items-start">
+                
+                <div class="lg:col-span-2 grid sm:grid-cols-2 gap-6">
+                    
+                    <div class="bg-white rounded-3xl border border-slate-100 shadow-xs hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col group">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&q=80&w=600" alt="Keto Salmon Bowl" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 left-4 bg-emerald-500 text-white text-[10px] font-black tracking-widest px-3 py-1 rounded-full uppercase shadow-md">Weight Loss</span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+                            <div class="space-y-2">
+                                <h4 class="font-bold text-xl text-slate-900">Keto Salmon Bowl</h4>
+                                <p class="text-slate-500 text-sm leading-relaxed">Poached wild salmon, organic avocado, leafy greens, and citrus vinaigrette. Prepared under zero-cross contamination guidelines.</p>
+                            </div>
+                            <div class="flex justify-between items-center pt-2">
+                                <p class="text-orange-600 font-black text-xl">$14.50</p>
+                                <button onclick="addToCart('Keto Salmon Bowl', 14.50)" class="bg-slate-900 hover:bg-orange-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-all shadow-md hover:shadow-orange-600/20 cursor-pointer">Add to Order</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl border border-slate-100 shadow-xs hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col group">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&q=80&w=600" alt="Quinoa Salad Bowl" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 left-4 bg-blue-500 text-white text-[10px] font-black tracking-widest px-3 py-1 rounded-full uppercase shadow-md">Balanced Diet</span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+                            <div class="space-y-2">
+                                <h4 class="font-bold text-xl text-slate-900">Quinoa Protein Salad</h4>
+                                <p class="text-slate-500 text-sm leading-relaxed">Tri-color organic quinoa, toasted chickpeas, crisp cucumbers, and house-made pasteurized tahini sauce dressing.</p>
+                            </div>
+                            <div class="flex justify-between items-center pt-2">
+                                <p class="text-orange-600 font-black text-xl">$11.25</p>
+                                <button onclick="addToCart('Quinoa Protein Salad', 11.25)" class="bg-slate-900 hover:bg-orange-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-all shadow-md hover:shadow-orange-600/20 cursor-pointer">Add to Order</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl border border-slate-100 shadow-xs hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col group">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&q=80&w=600" alt="Detox Soup" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 left-4 bg-amber-500 text-white text-[10px] font-black tracking-widest px-3 py-1 rounded-full uppercase shadow-md">Hygiene Cleaned</span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+                            <div class="space-y-2">
+                                <h4 class="font-bold text-xl text-slate-900">Immunity Broth Soup</h4>
+                                <p class="text-slate-500 text-sm leading-relaxed">Slow-simmered ginger-turmeric vegetable stock, loaded with steamed anti-inflammatory organic root vegetables.</p>
+                            </div>
+                            <div class="flex justify-between items-center pt-2">
+                                <p class="text-orange-600 font-black text-xl">$9.00</p>
+                                <button onclick="addToCart('Immunity Broth Soup', 9.00)" class="bg-slate-900 hover:bg-orange-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-all shadow-md hover:shadow-orange-600/20 cursor-pointer">Add to Order</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-xl h-fit sticky top-24">
+                    <h3 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-4 mb-4 flex justify-between items-center">
+                        <span>🛒 Order Summary</span>
+                        <span id="cartCount" class="bg-orange-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">0</span>
+                    </h3>
+                    
+                    <div id="cartItemsContainer" class="space-y-3 max-h-48 overflow-y-auto pr-1 text-sm text-slate-500">
+                        <p class="text-center py-6">Your order sheet is empty.</p>
+                    </div>
+
+                    <div class="border-t border-slate-100 pt-4 mt-4 space-y-2 text-sm">
+                        <div class="flex justify-between text-slate-600">
+                            <span>Subtotal</span>
+                            <span id="summarySubtotal" class="font-medium">$0.00</span>
+                        </div>
+                        <div class="flex justify-between text-slate-600">
+                            <span>Hygiene Handling & Delivery</span>
+                            <span id="summaryDelivery" class="font-medium">$0.00</span>
+                        </div>
+                        <div class="flex justify-between font-bold text-slate-900 text-base pt-3 border-t border-dashed border-slate-200">
+                            <span>Total Estimated</span>
+                            <span id="summaryTotal" class="text-orange-600">$0.00</span>
+                        </div>
+                    </div>
+
+                    <button onclick="openCheckoutModal()" id="checkoutBtn" disabled class="w-full mt-6 py-3.5 bg-slate-200 text-slate-400 font-bold rounded-2xl transition-all cursor-not-allowed text-center text-sm tracking-wide">
+                        Proceed to Checkout
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="newsPage" class="page-view space-y-8 hidden animate-fade-in">
+            <div class="flex flex-col md:flex-row md:justify-between md:items-end gap-4">
+                <div>
+                    <h2 class="text-4xl font-black text-slate-900 tracking-tight">Food & Health Registry</h2>
+                    <p class="text-slate-600">Live articles surrounding food safety, weight loss methodologies, and diet trends.</p>
+                </div>
+                <button onclick="fetchFoodNews()" class="bg-slate-900 hover:bg-orange-600 text-white text-xs font-bold px-5 py-3 rounded-xl transition-all shadow-md cursor-pointer whitespace-nowrap">
+                    🔄 Refresh Feed
+                </button>
+            </div>
+            <div id="newsLoading" class="text-center py-12">
+                <div class="animate-spin inline-block w-8 h-8 border-4 border-orange-600 border-t-transparent rounded-full mb-2"></div>
+                <p class="text-slate-500 text-sm">Scanning global health registries...</p>
+            </div>
+            <div id="newsError" class="hidden bg-red-50 border border-red-200 text-red-700 p-4 rounded-xl text-center text-sm">
+                Could not load data feeds. Please try refreshing again shortly.
+            </div>
+            <div id="newsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <section id="contact-aboutPage" class="page-view space-y-16 hidden animate-fade-in">
+            
+            <div class="max-w-xl mx-auto">
+                <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-2xl space-y-6">
+                    <div class="text-center">
+                        <h2 class="text-3xl font-black text-slate-900 tracking-tight">Connect with Us</h2>
+                        <p class="text-slate-500 text-sm mt-1">Have operational questions or need specific consulting aid?</p>
+                    </div>
+                    <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-widest mb-1">Full Name</label>
+                            <input type="text" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm transition-all" placeholder="John Doe">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-widest mb-1">Email Address</label>
+                            <input type="email" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm transition-all" placeholder="john@example.com">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-widest mb-1">Message Context</label>
+                            <textarea required rows="4" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm transition-all" placeholder="Describe how we can assist you..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 bg-linear-to-r from-orange-600 to-amber-500 hover:from-orange-500 hover:to-amber-400 text-white font-bold rounded-xl shadow-lg shadow-orange-600/20 transition-all cursor-pointer">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="relative rounded-3xl overflow-hidden bg-slate-900 text-white p-8 md:p-12 shadow-2xl">
+                <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-orange-500 to-yellow-400 rounded-full blur-3xl opacity-20 -mr-20 -mt-20"></div>
+                <div class="absolute bottom-0 left-0 w-64 h-64 bg-amber-500 rounded-full blur-3xl opacity-10 -ml-20 -mb-20"></div>
+
+                <div class="relative max-w-3xl mx-auto space-y-8">
+                    <div class="text-center space-y-3">
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">Who We Are</span>
+                        <h2 class="text-4xl md:text-5xl font-black tracking-tight">Our Mission & Vision</h2>
+                        <p class="text-slate-400 text-base md:text-lg">We bridge the gap between delicious gastronomy and critical systemic nutritional science.</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-6 pt-4">
+                        <div class="bg-white/5 backdrop-blur-md p-6 rounded-2xl border border-white/10 hover:border-orange-500/50 transition-colors group">
+                            <div class="text-3xl mb-3 group-hover:scale-110 transition-transform w-fit">🧼</div>
+                            <h3 class="font-bold text-lg mb-2 text-white">Food Safety First</h3>
+                            <p class="text-slate-400 text-xs leading-relaxed">Advocating for rigorous food hygiene benchmarks across residential and commercial kitchens globally.</p>
+                        </div>
+                        <div class="bg-white/5 backdrop-blur-md p-6 rounded-2xl border border-white/10 hover:border-amber-500/50 transition-colors group">
+                            <div class="text-3xl mb-3 group-hover:scale-110 transition-transform w-fit">🥗</div>
+                            <h3 class="font-bold text-lg mb-2 text-white">Dietary Integrity</h3>
+                            <p class="text-slate-400 text-xs leading-relaxed">Providing accessible, evidence-backed educational resources on complex nutritional programs and healthy lifestyles.</p>
+                        </div>
+                        <div class="bg-white/5 backdrop-blur-md p-6 rounded-2xl border border-white/10 hover:border-yellow-500/50 transition-colors group">
+                            <div class="text-3xl mb-3 group-hover:scale-110 transition-transform w-fit">⚖️</div>
+                            <h3 class="font-bold text-lg mb-2 text-white">Weight Management</h3>
+                            <p class="text-slate-400 text-xs leading-relaxed">Deconstructing short-lived generic diet fads to provide healthy, scalable blueprints toward long-term habits.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="checkoutModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+        <div class="bg-white max-w-md w-full rounded-3xl p-6 border border-slate-100 shadow-2xl space-y-4">
+            <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">📍 Order Distribution Logistics</h3>
+            <p class="text-slate-600 text-sm">Please finalize your address routing configurations below to schedule delivery confirmation processing.</p>
+            <form onsubmit="handleOrderSubmit(event)" class="space-y-3 text-sm">
+                <div>
+                    <label class="block font-medium text-slate-700 mb-1">Delivery Address</label>
+                    <input type="text" required class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-orange-500 outline-none" placeholder="123 Health Street, Suite 4B">
+                </div>
+                <div>
+                    <label class="block font-medium text-slate-700 mb-1">Mobile Contact Phone</label>
+                    <input type="tel" required class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-orange-500 outline-none" placeholder="+1 (555) 000-0000">
+                </div>
+                <div class="flex gap-3 pt-3">
+                    <button type="button" onclick="closeCheckoutModal()" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold rounded-xl cursor-pointer transition-colors text-center">Cancel</button>
+                    <button type="submit" class="flex-1 py-2.5 bg-orange-600 hover:bg-orange-500 text-white font-semibold rounded-xl cursor-pointer transition-colors text-center shadow-md shadow-orange-600/10">Confirm Order</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 text-center text-sm">
+        <p>&copy; 2026 GourmetGuide System. Designed using HTML, Tailwind CSS, and Native JavaScript.</p>
+    </footer>
+
+    <script>
+        let globalCartStore = [];
+
+     
+        function showPage(pageId) {
+            document.querySelectorAll('.page-view').forEach(page => page.classList.add('hidden'));
+            document.getElementById(`${pageId}Page`).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (pageId === 'news') fetchFoodNews();
+        }
+
+        
+        function addToCart(name, price) {
+            globalCartStore.push({ name, price });
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cartItemsContainer');
+            const countBadge = document.getElementById('cartCount');
+            const subtotalText = document.getElementById('summarySubtotal');
+            const deliveryText = document.getElementById('summaryDelivery');
+            const totalText = document.getElementById('summaryTotal');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+
+            countBadge.textContent = globalCartStore.length;
+
+            if (globalCartStore.length === 0) {
+                container.innerHTML = `<p class="text-center py-6">Your order sheet is empty.</p>`;
+                subtotalText.textContent = "$0.00";
+                deliveryText.textContent = "$0.00";
+                totalText.textContent = "$0.00";
+                
+                checkoutBtn.disabled = true;
+                checkoutBtn.className = "w-full mt-6 py-3.5 bg-slate-200 text-slate-400 font-bold rounded-2xl transition-all cursor-not-allowed text-center text-sm tracking-wide";
+                return;
+            }
+
+            container.innerHTML = "";
+            let calculatedSubtotal = 0;
+
+            globalCartStore.forEach((item, index) => {
+                calculatedSubtotal += item.price;
+                container.innerHTML += `
+                    <div class="flex justify-between items-center bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+                        <div class="truncate max-w-[160px]">
+                            <p class="font-bold text-slate-900 text-xs truncate">${item.name}</p>
+                            <p class="text-orange-600 font-semibold text-[11px]">$${item.price.toFixed(2)}</p>
+                        </div>
+                        <button onclick="removeFromCart(${index})" class="text-slate-400 hover:text-red-500 font-bold px-1 cursor-pointer">✕</button>
+                    </div>
+                `;
+            });
+
+            const flatDeliveryFee = 4.99;
+            const absoluteTotal = calculatedSubtotal + flatDeliveryFee;
+
+            subtotalText.textContent = `$${calculatedSubtotal.toFixed(2)}`;
+            deliveryText.textContent = `$${flatDeliveryFee.toFixed(2)}`;
+            totalText.textContent = `$${absoluteTotal.toFixed(2)}`;
+
+            checkoutBtn.disabled = false;
+            checkoutBtn.className = "w-full mt-6 py-3.5 bg-linear-to-r from-orange-600 to-amber-500 hover:from-orange-500 hover:to-amber-400 text-white font-bold rounded-2xl transition-all shadow-lg shadow-orange-600/20 text-center text-sm tracking-wide cursor-pointer";
+        }
+
+        function removeFromCart(targetIndex) {
+            globalCartStore.splice(targetIndex, 1);
+            updateCartUI();
+        }
+
+        function openCheckoutModal() {
+            document.getElementById('checkoutModal').classList.remove('hidden');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkoutModal').classList.add('hidden');
+        }
+
+        function handleOrderSubmit(event) {
+            event.preventDefault();
+            alert('Your meal plan order has been successfully logged! Our dispatch group will process it immediately.');
+            globalCartStore = [];
+            updateCartUI();
+            closeCheckoutModal();
+        }
+
+      
+        async function fetchFoodNews() {
+            const container = document.getElementById('newsContainer');
+            const loading = document.getElementById('newsLoading');
+            const errorBox = document.getElementById('newsError');
+
+            container.innerHTML = '';
+            loading.classList.remove('hidden');
+            errorBox.classList.add('hidden');
+
+            try {
+                const fallbackFeedUrl = 'https://rss.nytimes.com/services/xml/rss/nyt/Well.xml';
+                const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(fallbackFeedUrl)}`;
+                
+                const response = await fetch(apiUrl);
+                if (!response.ok) throw new Error('API processing error.');
+                
+                const data = await response.json();
+                loading.classList.add('hidden');
+
+                const keyTerms = ['food', 'diet', 'weight', 'nutrition', 'eat', 'health', 'hygiene', 'calorie', 'recipe', 'cook'];
+                const filteredItems = data.items.filter(item => {
+                    const searchSpace = `${item.title} ${item.description}`.toLowerCase();
+                    return keyTerms.some(term => searchSpace.includes(term));
+                });
+
+                const itemsToDisplay = filteredItems.length > 0 ? filteredItems : data.items.slice(0, 6);
+
+                itemsToDisplay.forEach(article => {
+                    const cleanDesc = article.description.replace(/<[^>]*>/g, '').substring(0, 120) + '...';
+                    let bannerEmoji = '🥗';
+                    if(article.title.toLowerCase().includes('weight')) bannerEmoji = '⚖️';
+                    if(article.title.toLowerCase().includes('hygiene') || article.title.toLowerCase().includes('safety')) bannerEmoji = '🧼';
+
+                    container.innerHTML += `
+                        <div class="bg-white rounded-2xl border border-slate-100 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between overflow-hidden">
+                            <div class="p-6 space-y-3">
+                                <div class="text-4xl">${bannerEmoji}</div>
+                                <span class="inline-block text-xs font-semibold text-orange-600 bg-orange-50 px-2 py-0.5 rounded-sm">${article.author ? article.author.substring(0, 20) : 'Health Registry'}</span>
+                                <h3 class="font-bold text-lg text-slate-900 leading-snug line-clamp-2">${article.title}</h3>
+                                <p class="text-slate-600 text-sm leading-relaxed">${cleanDesc}</p>
+                            </div>
+                            <div class="px-6 pb-6 pt-2">
+                                <a href="${article.link}" target="_blank" class="inline-flex items-center text-xs font-bold text-slate-900 hover:text-orange-600 uppercase tracking-wider transition-colors">Read Article <span class="ml-1">➔</span></a>
+                            </div>
+                        </div>
+                    `;
+                });
+            } catch (err) {
+                loading.classList.add('hidden');
+                errorBox.classList.remove('hidden');
+            }
+        }
+
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            alert('Thank you for connecting with us! Our response unit will connect back over email soon.');
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>
